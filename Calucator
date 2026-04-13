@@ -1,0 +1,93 @@
+#include <stdio.h>
+
+// Function declarations
+float velocity(float distance, float time);
+float force(float mass, float acceleration);
+float work(float force, float distance);
+float power(float work, float time);
+float kineticEnergy(float mass, float velocity);
+
+int main() {
+    int choice;
+    float a, b, result;
+
+    do {
+        printf("\n--- Engineering Physics Calculator ---\n");
+        printf("1. Velocity (v = d/t)\n");
+        printf("2. Force (F = m*a)\n");
+        printf("3. Work (W = F*d)\n");
+        printf("4. Power (P = W/t)\n");
+        printf("5. Kinetic Energy (KE = 0.5*m*v^2)\n");
+        printf("0. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                printf("Enter distance and time: ");
+                scanf("%f %f", &a, &b);
+                result = velocity(a, b);
+                printf("Velocity = %.2f\n", result);
+                break;
+
+            case 2:
+                printf("Enter mass and acceleration: ");
+                scanf("%f %f", &a, &b);
+                result = force(a, b);
+                printf("Force = %.2f\n", result);
+                break;
+
+            case 3:
+                printf("Enter force and distance: ");
+                scanf("%f %f", &a, &b);
+                result = work(a, b);
+                printf("Work = %.2f\n", result);
+                break;
+
+            case 4:
+                printf("Enter work and time: ");
+                scanf("%f %f", &a, &b);
+                result = power(a, b);
+                printf("Power = %.2f\n", result);
+                break;
+
+            case 5:
+                printf("Enter mass and velocity: ");
+                scanf("%f %f", &a, &b);
+                result = kineticEnergy(a, b);
+                printf("Kinetic Energy = %.2f\n", result);
+                break;
+
+            case 0:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+
+    } while(choice != 0);
+
+    return 0;
+}
+
+// Function definitions
+float velocity(float distance, float time) {
+    return distance / time;
+}
+
+float force(float mass, float acceleration) {
+    return mass * acceleration;
+}
+
+float work(float force, float distance) {
+    return force * distance;
+}
+
+float power(float work, float time) {
+    return work / time;
+}
+
+float kineticEnergy(float mass, float velocity) {
+    return 0.5 * mass * velocity * velocity;
+}
